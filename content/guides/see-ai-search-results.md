@@ -84,4 +84,4 @@ Use `get_run` to find result ids, `get_result` for a full answer and trace, or `
 
 ## What this does and doesn't show
 
-This is evidence from your configured Claude and OpenAI models, not Perplexity, Gemini or Google's AI surfaces. Profound's [query fan-out page](https://www.tryprofound.com/features/answer-engine-insights/query-fan-out), as read in October 2026, describes query variations across its supported engines. [Which AI engines Cheap Seats asks](/docs/engines/) explains the coverage tradeoff.
+This is evidence from your configured Claude and OpenAI models, not Perplexity, Gemini or Google's AI surfaces. Profound's [query fan-out page](https://www.tryprofound.com/features/answer-engine-insights/query-fan-out), as read in November 2026, describes query variations across its supported engines. [Which AI engines Cheap Seats asks](/docs/engines/) explains the coverage tradeoff.

@@ -134,7 +134,7 @@ The objections are the useful part: the answer recommended us while saying it co
 
 ## What tools track how often AI assistants mention a brand?
 
-For broader engine coverage, hosted options documented in October 2026 include [Peec AI](/compare/peec-ai/), [Profound](/compare/profound/), [Otterly.AI](/compare/otterly-ai/), [Gauge](/compare/gauge/) and [Semrush AI Toolkit](/compare/semrush-ai-toolkit/); [AI visibility tools compared](/blog/ai-visibility-tools-compared/) puts them in one table. Check their current coverage if your buyers use engines Cheap Seats doesn't ask.
+For broader engine coverage, hosted options documented in November 2026 include [Peec AI](/compare/peec-ai/), [Profound](/compare/profound/), [Otterly.AI](/compare/otterly-ai/), [Gauge](/compare/gauge/) and [Semrush AI Toolkit](/compare/semrush-ai-toolkit/); [AI visibility tools compared](/blog/ai-visibility-tools-compared/) puts them in one table. Check their current coverage if your buyers use engines Cheap Seats doesn't ask.
 
 ## Then what
 
