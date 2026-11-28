@@ -30,7 +30,7 @@ As of November 2026, from Cheap Seats' docs and Limelit's own [README](https://g
 | **Markets** | Prompts are asked as written; no country or language setting | A country per prompt is passed to the scrapers, but no screen sets one in v0.1; DataForSEO defaults to the United States and English |
 | **What to fix** | Ranked fix briefs; before/after attempt checks ([from fix to pull request](/docs/fix-to-pull-request/)) | Not in the open core; opportunities, sentiment and prompt generation are Limelit Cloud features |
 | **Data** | A SQLite file on your machine; prompts go only to the model providers you configure | A SQLite file on your machine; on the free allowance, prompts pass through Limelit Cloud, which keeps the engine and cost, not the prompt or answer |
-| **Alerts** | On the exe.dev setup, an email when a run fails, stalls or runs out of budget | None in the open core; digest emails are Limelit Cloud's |
+| **Alerts** | On the exe.dev setup, an email when a run fails, stalls or runs out of budget, a fix list fails, or a set's recommended rate falls beyond noise against its previous run day | None in the open core; digest emails are Limelit Cloud's |
 | **API / MCP** | Web UI, CLI, JSON API and MCP server | Dashboard, JSON API and an MCP server whose tools share Limelit Cloud's names. Chart tools that draw inline in MCP Apps hosts are on `main`, not yet in a release |
 | **Site checks** | Free site audit, citation check and AI crawler counts from your logs | Two Claude skills, `ai-crawler-check` (robots.txt, through Limelit's free checker) and `llms-txt-check`, in its plugin marketplace |
 
