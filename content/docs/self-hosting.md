@@ -52,7 +52,3 @@ Follow [Kubernetes deployment](../deploying/#kubernetes-with-helm) for commands,
 An [exe.dev](https://exe.dev) VM runs Cheap Seats as a systemd service behind HTTPS and email sign-in. It can use API providers or the subscription CLIs. The deploy script checks the config, swaps binary and config, and rolls back if health checks fail.
 
 Follow [exe.dev deployment](../deploying/#exedev) for setup, isolated CLI logins, backups and access.
-
-## Which to pick
-
-Start with [Go for subscriptions](../getting-started/#go-with-subscriptions) or [Docker for API keys](../getting-started/#docker-with-api-keys). For an always-on instance, [deploy from your config repo](../deploying/).
