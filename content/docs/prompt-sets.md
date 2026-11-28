@@ -104,7 +104,7 @@ Outside branded evaluation, write as someone who has never heard of the brand wo
 | --- | --- | --- |
 | Open discovery | Which visibility tracker should a small team use? | Whether the assistant independently brings a product into consideration. |
 | Competitor-aware discovery | What are alternatives to Profound? | Whether the assistant brings your product into consideration as an alternative. The answer can introduce products the buyer hasn't named. |
-| Closed comparison excluding your brand | Peec AI or Profound? | Preference between the named products. A complete answer can stay within those choices; your absence is not a lost recommendation. Keep this outside the tracked prompt library. |
+| Closed comparison excluding your brand | Peec AI or Profound? | Preference between the named products. A complete answer can stay within those choices; your absence is not a lost recommendation. |
 | Known-brand evaluation (`head-to-heads`) | Is Cheap Seats a good fit for our agency? | Fit, preference and objections after the buyer already knows the brand. Named presence alone proves little. |
 
 These are review categories, not new TOML fields. Unbranded rates exclude questions naming your brand, but not closed comparisons between other products: the grader and fix analysis evaluate your brand in every set, so moving such a question to a separate set does not change its scoring. Keep it as competitor research outside `prompt-sets/`, where it won't be scheduled, scored or turned into fixes. Don't relabel it `info` or add your brand to make it score better; a genuine new discovery question needs a new id.

@@ -153,7 +153,7 @@ On exe.dev:
 - Optionally deploy with `LIVE_CHECK=1 deploy/exe-dev.sh …`. It runs
   `cheapseats check -live` on the VM before the swap, sending each structured-output
   schema to the API once with the VM's key (a few cents, capped by `LIVE_BUDGET`,
-  default 0.25 dollars), and stops the deploy if the API refuses one. Use it when the
+  default $0.25), and stops the deploy if the API refuses one. Use it when the
   grader or analyst uses the API.
 - If a new build fails to start after migrating the database, `exe-dev.sh` stops
   and disables Cheap Seats instead of starting the old build, and prints how to
