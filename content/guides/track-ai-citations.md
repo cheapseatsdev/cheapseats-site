@@ -14,7 +14,7 @@ Neither report identifies whether an individual lost click went to an AI answer.
 
 ## Do Google AI Overviews and AI Mode mention our brand?
 
-Search Console's [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139) measures **links to your site**, rather than every brand mention. According to Google's documentation, read in October 2026:
+Search Console's [generative AI performance report for Search](https://support.google.com/webmasters/answer/16984139) measures **links to your site**, rather than every brand mention. According to Google's documentation, read in November 2026:
 
 - it covers **AI Overviews** and **AI Mode** on Google Search ("We expect to update this list over time"); Discover has [its own report](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports);
 - its metric is **impressions**: "how many times links to your site were shown to a user in a generative AI feature on Google Search";
