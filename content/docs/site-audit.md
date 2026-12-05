@@ -50,7 +50,7 @@ Each finding has a severity, a check id, what it found and a fix.
 | --- | --- | --- | --- |
 | `robots.blocks-ai-search` | error | robots.txt blocks an assistant's search or user fetcher (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) | allow it: `User-agent: <bot>` and `Allow: /` |
 | `robots.blocks-search-engine` | error | robots.txt blocks Googlebot or Bingbot, whose indexes Gemini, ChatGPT and Copilot search | allow it the same way |
-| `robots.blocks-training` | info | robots.txt blocks a training crawler (GPTBot, ClaudeBot, anthropic-ai, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Bytespider) | nothing, unless you want future models to learn from these pages. It keeps pages out of training data, not out of search answers |
+| `robots.blocks-training` | info | robots.txt blocks a training crawler (GPTBot, ClaudeBot, anthropic-ai, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Bytespider, Amazonbot, cohere-ai) | nothing, unless you want future models to learn from these pages. It keeps pages out of training data, not out of search answers |
 | `robots.server-error` | error | robots.txt answers 5xx, which crawlers read as "fetch nothing" | serve it with a 200, or a 404 if you don't want one |
 | `robots.unreachable` | warning | robots.txt couldn't be fetched at all | make sure `/robots.txt` answers quickly over HTTPS |
 | `robots.missing` | info | no robots.txt: everything is allowed | optional; add one to point crawlers at your sitemap |
