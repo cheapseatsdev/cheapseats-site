@@ -1,6 +1,6 @@
 ---
 title: Cheap Seats vs Gauge
-description: "Fixes in your repo or Gauge's Action Center: collection, grading, content workflow and plan limits, November 2026."
+description: "Fixes in your repo or Gauge's Action Center: collection, grading, content workflow and plan limits, December 2026."
 weight: 40
 ---
 Choose [Cheap Seats](/compare/) if your team will write, review and ship the fixes. Gauge is the hosted option for assigning work and having agents draft it.
@@ -23,13 +23,13 @@ Gauge's [Action Center](https://www.withgauge.com/features/action-center/) manag
 
 ## Side by side
 
-As of November 2026, from Cheap Seats' docs and Gauge's own [pricing](https://www.withgauge.com/pricing/), [prompt runs](https://docs.withgauge.com/navigating/prompt-runs), [metrics](https://docs.withgauge.com/introduction/core-aeo-metrics), [sentiment](https://docs.withgauge.com/navigating/sentiment-analysis), [Action Center](https://docs.withgauge.com/navigating/action-center), [MCP](https://docs.withgauge.com/gauge-mcp) and [Gauge vs Profound](https://www.withgauge.com/resources/gauge-vs-profound/) pages:
+As of December 2026, from Cheap Seats' docs and Gauge's own [pricing](https://www.withgauge.com/pricing/), [prompt runs](https://docs.withgauge.com/navigating/prompt-runs), [metrics](https://docs.withgauge.com/introduction/core-aeo-metrics), [sentiment](https://docs.withgauge.com/navigating/sentiment-analysis), [Action Center](https://docs.withgauge.com/navigating/action-center), [MCP](https://docs.withgauge.com/gauge-mcp) and [Gauge vs Profound](https://www.withgauge.com/resources/gauge-vs-profound/) pages:
 
 | | Cheap Seats | Gauge |
 | --- | --- | --- |
 | **Price** | Free MIT software; API calls or installed subscription CLIs ([cost and budget](/docs/cost-and-budget/)) | Growth $599/month, with 3 seats; Enterprise custom. Gauge Agents is priced separately: its [pricing](https://www.withgauge.com/agents/pricing/) page and [billing docs](https://docs.withgauge.com/agents/guides/billing) list a Free plan (500 credits at signup, then 100 a week, on open models plus one first run on Claude Code or Codex), Pro at $499 a month (5,000 credits) and custom Enterprise. Running its open-source CLI locally is free, with your own agent subscription |
 | **Where it runs** | Self-hosted SQLite; Docker, Helm or exe.dev ([self-hosting](/docs/self-hosting/)) | Hosted SaaS |
-| **Engines** | Claude and OpenAI models, through their APIs or the Claude Code and Codex CLIs | Growth: ChatGPT, Google AI Mode and Microsoft Copilot on the pricing page; Gauge's November [changelog](https://docs.withgauge.com/resources/changelog) moves new sampling from Copilot to Bing AI Mode, keeping Copilot history. Enterprise adds Google AI Overviews, Gemini and Perplexity. Claude and Grok with your own Anthropic or xAI API key, billed by the provider ([BYOK](https://docs.withgauge.com/help/byok)) |
+| **Engines** | Claude and OpenAI models, through their APIs or the Claude Code and Codex CLIs | Growth: ChatGPT, Google AI Mode and Bing Search on the pricing page, which no longer names Microsoft Copilot; Gauge's November [changelog](https://docs.withgauge.com/resources/changelog) moved new sampling from Copilot to Bing AI Mode, keeping Copilot history, and its [engine docs](https://docs.withgauge.com/navigating/ai-engines) still list Copilot. Enterprise adds Google AI Overviews, Gemini and Perplexity. Claude and Grok with your own Anthropic or xAI API key, billed by the provider ([BYOK](https://docs.withgauge.com/help/byok)) |
 | **How it asks** | The model asked directly, by API or CLI, with your CLI setup switched off | A clean, logged-out browser session per prompt on each engine's own interface, with its default model; Claude by API |
 | **Markets** | No country or language setting | One location on Growth, custom on Enterprise; Gauge says it can query from other countries and in several languages |
 | **Your prompts** | TOML in your own git repo, changed by pull request | In the app, grouped into topics; 600 prompts on Growth, custom on Enterprise |

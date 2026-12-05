@@ -1,6 +1,6 @@
 ---
 title: Cheap Seats vs Profound
-description: How collection, denominators, model weighting and enterprise coverage differ, with prices and qualifications from November 2026.
+description: How collection, denominators, model weighting and enterprise coverage differ, with prices and qualifications from December 2026.
 weight: 10
 ---
 Choose [Cheap Seats](/compare/) for self-hosted measurement of Claude and OpenAI models. Choose Profound for hosted consumer-app coverage across more engines and markets, enterprise controls and marketing agents.
@@ -18,7 +18,7 @@ Profound's visibility divides by answers naming [any brand](https://docs.tryprof
 
 ## Side by side
 
-As of November 2026, from Cheap Seats' docs and Profound's own pages, linked in each row:
+As of December 2026, from Cheap Seats' docs and Profound's own pages, linked in each row:
 
 | | Cheap Seats | Profound |
 | --- | --- | --- |
