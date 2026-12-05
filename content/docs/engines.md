@@ -49,7 +49,7 @@ Scraping adds:
 | **Consumer apps** | Memory, personalization, system prompts and browsing decisions can differ. These model responses don't reproduce a particular buyer's chat. |
 | **Google AI Overviews and AI Mode** | No coverage. If Google search is central to your category, this is a substantial gap. |
 | **Perplexity, Gemini and Copilot** | No coverage, even where APIs exist. |
-| **Model versions** | An API model and consumer app may use different builds. Limelit treats routes to one engine as separate targets ([methodology](https://github.com/limelit-co/open/blob/982668c4b3974558d900565f4a10bf9bf4e2dc88/docs/methodology.md#two-ways-to-reach-one-engine-are-two-targets)). |
+| **Model versions** | An API model and consumer app may use different builds. Limelit treats routes to one engine as separate targets ([methodology](https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/docs/methodology.md#two-ways-to-reach-one-engine-are-two-targets)). |
 
 The [site audit](../site-audit/) checks crawler access. [AI crawler counts](../site-audit/#ai-crawlers) include PerplexityBot and referrals from Perplexity, Copilot and Gemini. Those show access and traffic, not what their answers said.
 
@@ -58,7 +58,7 @@ The [site audit](../site-audit/) checks crawler access. [AI crawler counts](../s
 As of November 2026:
 
 - **Elmo** (MIT) supports six scraping services for ChatGPT, Google's AI surfaces, Gemini and Bing AI Mode, plus direct APIs for Claude, OpenAI, Mistral and OpenRouter models, Perplexity's Sonar among them; since 0.7.9 it no longer scrapes Perplexity or the Copilot app, which require a sign-in ([providers](https://www.elmohq.com/docs/user-guide/providers)).
-- **Limelit Open** (Apache-2.0) uses APIs for ChatGPT, Claude, Perplexity and Gemini, and scrapers for Google AI Overviews, AI Mode and Bing Copilot ([README](https://github.com/limelit-co/open/blob/982668c4b3974558d900565f4a10bf9bf4e2dc88/README.md#engines-and-providers)).
+- **Limelit Open** (Apache-2.0) uses APIs for ChatGPT, Claude, Perplexity and Gemini, and scrapers for Google AI Overviews, AI Mode and Bing Copilot ([README](https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/README.md#engines-and-providers)).
 - **Hosted tools** offer broader surface coverage on some or all plans. [Compare](/compare/) lists the engines each names.
 
 ## When to move to a tool that covers them
