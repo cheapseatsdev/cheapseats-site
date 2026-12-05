@@ -1,6 +1,6 @@
 ---
 title: Cheap Seats vs Bad Popcorn
-description: "Briefs for your repo and approved CMS drafts: collection, markets, metrics and commerce plan limits, November 2026."
+description: "Briefs for your repo and approved CMS drafts: collection, markets, metrics and commerce plan limits, December 2026."
 weight: 35
 ---
 Choose [Cheap Seats](/compare/) for self-hosted benchmarks and fixes reviewed in your own repo. Choose Bad Popcorn for country-specific shopping questions and, on Growth, drafted content.
@@ -9,11 +9,11 @@ Choose [Cheap Seats](/compare/) for self-hosted benchmarks and fixes reviewed in
 
 ## Side by side
 
-As of November 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https://badpopcorn.ai/), [methodology](https://badpopcorn.ai/methodology), [product](https://badpopcorn.ai/product) and [API docs](https://badpopcorn.ai/api-docs) pages:
+As of December 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https://badpopcorn.ai/), [methodology](https://badpopcorn.ai/methodology), [product](https://badpopcorn.ai/product) and [API docs](https://badpopcorn.ai/api-docs) pages:
 
 | | Cheap Seats | Bad Popcorn |
 | --- | --- | --- |
-| **Price** | Free MIT software; API calls or installed subscription CLIs ([cost and budget](/docs/cost-and-budget/)) | Starter €890/year or €89/month (1 brand, 2 websites, 2 users, 50 monitored prompts), Growth €2,190/year or €219/month (3 brands, 5 websites, 5 users, 150 prompts), Enterprise custom; 30-day free trial |
+| **Price** | Free MIT software; API calls or installed subscription CLIs ([cost and budget](/docs/cost-and-budget/)) | Starter €890/year or €89/month (1 brand, 2 websites, 2 users, 50 monitored prompts), Growth €2,190/year or €219/month (3 brands, 5 websites, 5 users, 150 prompts), Enterprise custom; a 7-day trial with a card on file, and a 30-day onboarding sprint with every plan |
 | **Where it runs** | Self-hosted SQLite; Docker, Helm or exe.dev ([self-hosting](/docs/self-hosting/)) | Hosted |
 | **Engines** | Claude and OpenAI models, through their APIs or the Claude Code and Codex CLIs | ChatGPT, Claude, Gemini and Perplexity, "and the others enabled on the account"; its FAQ adds Mistral, Grok, Copilot and DeepSeek on larger plans |
 | **How it asks** | The models directly, through the APIs or your own CLI subscriptions; every answer, search and citation kept; daily or every few days, as you schedule it | Provider APIs, "not the same as a logged-in consumer app with personalization"; location and language follow the prompt's country; daily, full answers stored |
