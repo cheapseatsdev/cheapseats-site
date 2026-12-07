@@ -4,6 +4,6 @@
   "description": "Rebuilds the brand assets: npm ci && node source/build.cjs",
   "license": "SEE LICENSE IN ../LICENSE",
   "devDependencies": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   }
 }
