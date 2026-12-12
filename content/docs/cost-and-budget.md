@@ -30,7 +30,7 @@ API roles can also use a [key-adding proxy](../configuration/#environment). Subs
 | --- | --- | --- |
 | Answering | configured answerers | subscription allowance or API tokens and searches |
 | Grading and re-grading | `[grader]` | one call per answer; subscription or API |
-| Fix list and insights | `[analyst]` | one call per run; subscription or API |
+| Fix list and insights | `[analyst]` | two calls per run, one to propose and one to verify against your pages; subscription or API |
 | Themes | `[grader]` | one call per run unless `themes = false` |
 | Prompt suggestions and proposed review edits | `[analyst]` | one call when requested |
 | Fact check | `[grader]` | one call per answer naming the brand, when facts are configured |
@@ -101,7 +101,7 @@ The CLI and web page start with a dry run showing runs, answers and estimated co
 
 - **Use subscriptions where available**, including for the grader and analyst.
 - **Start weekly**, then run more often if you need earlier detection. Daily runs use seven times the answers; recall can vary between runs even without a model release.
-- **Use a small grader.** It reads every answer; the analyst runs once per run.
+- **Use a small grader.** It reads every answer; the analyst makes two calls per run.
 - **Keep samples deliberate.** `samples = { search = 2, recall = 1 }` means three answers per prompt per answerer. [Adaptive sampling](../configuration/#sampling) can add answers where uncertainty is greatest.
 - **Leave scheduling off on development machines:** omit `schedule.daily_hour_utc`.
 - **Run free checks first** and disable optional passes you don't use.

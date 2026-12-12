@@ -143,9 +143,9 @@ claude mcp add --transport http cheapseats https://<host>/api/mcp --header "Auth
 | `get_rankings`     | the brand's daily share-of-voice rank and rates per set, with rolling averages and 95% bands, and day-over-day change with its margin (`within_noise` when it could be chance); takes `set`, `last_days` and `window` (7, 14 or 28) |
 | `get_search_queries` | the searches behind a run's search-track answers: top queries, names the assistants added, words added and dropped, and queries worth adding as prompts; takes `run`, `pool` and `limit`. Free |
 | `suggest_prompts`  | drafts new buyer questions for a set as TOML to paste, with repeats dropped; takes `set` and `n` (default 10, max 50). One analyst call; writes nothing |
-| `audit_sites`      | audits sites for AI crawlers, returning findings and fixes; takes `site`, `cached` and `info`. No model calls; optional Exa page reads are billed |
-| `check_citations`  | fetches cited third-party pages and checks brand/competitor names; takes `run`, `limit` and `cached`. No model calls; optional Exa page reads are billed |
-| `get_crawlers`     | AI crawler fetches, AI referrals and people's visits per page from imported logs, beside how often runs cite each; takes `last_days`, `flag` and `limit`. User agent only, unverified |
+| `audit_sites`      | audits sites for AI crawlers, returning findings and fixes; takes `site` (one of the brand's own sites; any other host is refused, since the CLI is the place to audit a site you don't own), `cached` and `info`. No model calls; optional Exa page reads are billed |
+| `check_citations`  | fetches cited third-party pages and checks brand/competitor names; takes `run`, `limit` (default 25, at most 100) and `cached`. No model calls; optional Exa page reads are billed |
+| `get_crawlers`     | AI crawler fetches, AI referrals and people's visits per page from imported logs, beside how often runs cite each; takes `last_days`, `flag` and `limit` (default 30). User agent only, unverified |
 | `review_prompts`   | a set's [prompt review](../prompt-review/): flat, noisy, off-target, duplicate, rewritten and branded prompts, and gaps; takes `set`, `days` (30, 60 or 90) and `suggest`. Free unless `suggest`, which is one analyst call for proposed edits |
 | `regrade`          | grade a set's, or one run's, stored answers again with today's grader, brand and competitors; takes `target` (a set or run id), `since_days` (default 28, 0 for all), `dry_run` (true unless set to false) and `force` (0.7.1 and later; false unless set to true, to re-grade runs already graded with today's inputs). The dry run says how many answers and the estimated cost; the real one runs in the background within the daily budget. See [Re-grading](../regrading/) |
 | `share_run`        | a read-only [share link](../sharing/) to a run's report; takes `run`, or `set` for its newest finished run, `days` (default 30, max 365) and `include_answers`. The URL is shown only this once |
@@ -169,10 +169,10 @@ The server also offers three **prompts**, each telling the model which tools to 
 | `GET /api/live`                      | a version stamp that changes whenever a run does, and whether one is in progress |
 | `GET /api/sets`, `/api/sets/{id}`    | the checked-in prompt sets                                            |
 | `GET /api/sets/{id}/citation-stability` | the set's citation stability, every transition in full; takes `track` (`search` or `recall`) and `lastDays` (default 30) |
-| `GET /api/runs`                      | runs with headline rates; takes `set` and `limit`                     |
+| `GET /api/runs`                      | runs with headline rates; takes `set` and `limit` (default 50, at most 500) |
 | `POST /api/runs`                     | starts a run over `{"set": "<id>"}` (costs money); with `"dry_run": true` it returns the plan and estimated cost and starts nothing |
 | `GET /api/runs/{id}`                 | one run in full: every answer with its grade and sources, fixes, insights, and from 0.7.5 `omitted`, the candidates not promoted to actions (empty for analyses built earlier) |
-| `GET`/`POST /api/runs/{id}/fixes`    | the fix list; POST rebuilds it and insights (one analyst call, subscription or API) |
+| `GET`/`POST /api/runs/{id}/fixes`    | the fix list; POST rebuilds it and insights (two analyst calls, subscription or API) |
 | `POST /api/runs/{id}/cancel`, `/retry` | stop a run, or finish an unfinished one                             |
 | `GET`/`POST /api/runs/{id}/shares`   | the run's share links; POST makes one from `{"days"?, "include_answers"?}` and returns it as `url`, once |
 | `DELETE /api/shares/{id}`            | revokes a share link                                                  |
@@ -185,7 +185,7 @@ The server also offers three **prompts**, each telling the model which tools to 
 | `GET /api/rankings`                  | daily rank and rates per set, with rolling averages, bands and day-over-day margins; takes `lastDays`, `set` and `window` (7, 14 or 28) |
 | `GET /api/runs/{id}/searches`        | what the assistants searched in a run; `pool=1` adds the set's earlier same-method runs |
 | `GET`/`POST /api/audit`              | the latest audit; POST runs one and waits (optional Exa reads are billed) |
-| `GET`/`POST /api/runs/{id}/citation-check` | the latest citation check; POST checks the `n` most-cited third-party pages (default 25) and waits (optional Exa reads are billed) |
+| `GET`/`POST /api/runs/{id}/citation-check` | the latest citation check; POST checks the `n` most-cited third-party pages (default 25, at most 100) and waits (optional Exa reads are billed) |
 | `GET /api/crawlers`                  | AI crawler, referral and visit counts per page, from imported logs; takes `days` (default 30) |
 | `GET /api/citations`                 | cited URLs across runs; takes `urlContains`, `lastDays` and `set`     |
 | `POST /api/search-probe`             | one search, verbatim; takes `{"query", "allowed_domains"?, "blocked_domains"?, "engine"?}` |
@@ -197,7 +197,7 @@ curl -H "Authorization: Bearer <token>" \
   "https://<host>/api/citations?urlContains=docs.example.com&lastDays=30"
 ```
 
-A run's JSON (`/api/runs/{id}`, and `/runs/{id}/export.json`) carries everything on the run page under `Summary`: `voice` with `named_rate`, `share_of_voice`, `avg_position`, `named_first`, `top3` and `position_weighted` per product (and `share`, the old name for `named_rate`), `unbranded`, `head_to_head`, `objections`, `source_classes`, `hosts` with `bucket`, `outreach` and `found_not_cited`; net sentiment and themes are under `opinion`; each source page has a `page_type`, rolled up in `page_types`; `opportunities` scores kind of site and page type together. With the providers on, each objection carries its `wordings`, each prompt its `coverage` and `baseline`, the run its `prospects` and `second_opinion`, and `misstatements` when facts are checked. Each grade carries its `evidence`, and a re-graded run lists its `regrades`: when, how many answers, the cost, the method and grader it had before, and `forced` when it was already graded with today's inputs. [Metric definitions](../metrics/) defines each field. An attempt's `outcome` has `status`, `summary`, and `named` and `recommended` as `{d, margin, prompts}`.
+A run's JSON (`/api/runs/{id}`, and `/runs/{id}/export.json`; `/runs/{id}/export.csv` is the answer-level CSV) carries everything on the run page under `Summary`: `voice` with `named_rate`, `share_of_voice`, `avg_position`, `named_first`, `top3` and `position_weighted` per product (and `share`, the old name for `named_rate`), `unbranded`, `head_to_head`, `objections`, `source_classes`, `hosts` with `bucket`, `outreach` and `found_not_cited`; net sentiment and themes are under `opinion`; each source page has a `page_type`, rolled up in `page_types`; `opportunities` scores kind of site and page type together. With the providers on, each objection carries its `wordings`, each prompt its `coverage` and `baseline`, the run its `prospects` and `second_opinion`, and `misstatements` when facts are checked. Each grade carries its `evidence`, and a re-graded run lists its `regrades`: when, how many answers, the cost, the method and grader it had before, and `forced` when it was already graded with today's inputs. [Metric definitions](../metrics/) defines each field. An attempt's `outcome` has `status`, `summary`, and `named` and `recommended` as `{d, margin, prompts}`.
 
 `/api/citations` counts each answer that linked a URL once, and returns `runs_scanned` and `answers_scanned` alongside the pages, so a URL missing from the list reads as uncited across that many answers.
 
