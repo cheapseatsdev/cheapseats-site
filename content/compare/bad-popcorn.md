@@ -1,6 +1,6 @@
 ---
 title: Cheap Seats vs Bad Popcorn
-description: "Briefs for your repo and approved CMS drafts: collection, markets, metrics and commerce plan limits, November 2026."
+description: "Briefs for your repo and approved CMS drafts: collection, markets, metrics and commerce plan limits, December 2026."
 weight: 35
 ---
 Choose [Cheap Seats](/compare/) for self-hosted benchmarks and fixes reviewed in your own repo. Choose Bad Popcorn for country-specific shopping questions and, on Growth, drafted content.
@@ -9,11 +9,11 @@ Choose [Cheap Seats](/compare/) for self-hosted benchmarks and fixes reviewed in
 
 ## Side by side
 
-As of November 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https://badpopcorn.ai/), [methodology](https://badpopcorn.ai/methodology), [product](https://badpopcorn.ai/product) and [API docs](https://badpopcorn.ai/api-docs) pages:
+As of December 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https://badpopcorn.ai/), [methodology](https://badpopcorn.ai/methodology), [product](https://badpopcorn.ai/product), [API docs](https://badpopcorn.ai/api-docs) and [developers](https://badpopcorn.ai/developers) pages:
 
 | | Cheap Seats | Bad Popcorn |
 | --- | --- | --- |
-| **Price** | Free MIT software; API calls or installed subscription CLIs ([cost and budget](/docs/cost-and-budget/)) | Starter €890/year or €89/month (1 brand, 2 websites, 2 users, 50 monitored prompts), Growth €2,190/year or €219/month (3 brands, 5 websites, 5 users, 150 prompts), Enterprise custom; 30-day free trial |
+| **Price** | Free MIT software; API calls or installed subscription CLIs ([cost and budget](/docs/cost-and-budget/)) | Starter €890/year or €89/month (1 brand, 2 websites, 2 users, 50 monitored prompts), Growth €2,190/year or €219/month (3 brands, 5 websites, 5 users, 150 prompts), Enterprise custom; a 7-day trial with a card on file, and a 30-day onboarding sprint with every plan |
 | **Where it runs** | Self-hosted SQLite; Docker, Helm or exe.dev ([self-hosting](/docs/self-hosting/)) | Hosted |
 | **Engines** | Claude and OpenAI models, through their APIs or the Claude Code and Codex CLIs | ChatGPT, Claude, Gemini and Perplexity, "and the others enabled on the account"; its FAQ adds Mistral, Grok, Copilot and DeepSeek on larger plans |
 | **How it asks** | The models directly, through the APIs or your own CLI subscriptions; every answer, search and citation kept; daily or every few days, as you schedule it | Provider APIs, "not the same as a logged-in consumer app with personalization"; location and language follow the prompt's country; daily, full answers stored |
@@ -25,7 +25,7 @@ As of November 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https:/
 | **History** | A run's grades are fixed when it's graded; a change of grading method is marked on the trend, and you can re-grade stored answers to carry it on | Not stated |
 | **What to fix** | Ranked fix briefs; before/after attempt checks ([from fix to pull request](/docs/fix-to-pull-request/)) | Competitor citation gaps; Growth drafts FAQs, collection copy, product facts and schema for approval, then re-asks the same questions |
 | **Shop and crawler data** | No product feeds; AI crawler visits and AI referrals counted from your own access logs, free | AI-referred visits from Google Analytics 4; shopping and ChatGPT product feeds, and AI crawler visits from Cloudflare logs, on Enterprise |
-| **API / MCP** | Web UI, CLI, JSON API and MCP server | API access from Growth; reports and fix lists export to CSV |
+| **API / MCP** | Web UI, CLI, JSON API and MCP server | The home and product pages put API access on Growth; its developers page says "MCP and API keys require the Enterprise plan" and describes a local MCP server of 25+ tools over the same REST API, for Cursor, Claude Code and other stdio clients. Reports and fix lists export to CSV |
 | **Data** | Your SQLite file; calls go to configured providers | Hosted by Bad Popcorn, under Dutch law |
 
 ## What's the same

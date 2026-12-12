@@ -1,6 +1,6 @@
 ---
 title: Cheap Seats vs Peec AI
-description: "Direct model calls and logged-out consumer interfaces: collection, country limits, metrics and plans, November 2026."
+description: "Direct model calls and logged-out consumer interfaces: collection, country limits, metrics and plans, December 2026."
 weight: 20
 ---
 Choose [Cheap Seats](/compare/) for self-hosted recommendation benchmarks. Choose Peec AI for hosted [consumer-app monitoring](/docs/engines/) across engines and markets. Both track your prompts and prioritize fixes.
@@ -9,13 +9,13 @@ Choose [Cheap Seats](/compare/) for self-hosted recommendation benchmarks. Choos
 
 ## Side by side
 
-As of November 2026, from Cheap Seats' docs and Peec AI's own pricing, docs and changelog pages:
+As of December 2026, from Cheap Seats' docs and Peec AI's own pricing, docs and changelog pages:
 
 | | Cheap Seats | Peec AI |
 | --- | --- | --- |
 | **Price** | Free MIT software; API calls or installed subscription CLIs ([cost and budget](/docs/cost-and-budget/)) | Starter $95 (50 prompts), Pro $245 (150) and Advanced $495 a month (350), each with 3 models of your choice, daily, 15% off yearly; Enterprise custom and annual, through sales ([pricing](https://peec.ai/pricing)) |
 | **Where it runs** | Self-hosted SQLite; Docker, Helm or exe.dev ([self-hosting](/docs/self-hosting/)) | Hosted SaaS |
-| **Engines** | Claude and OpenAI models, through their APIs or the Claude Code and Codex CLIs | Pick 3 of ChatGPT, Perplexity, Google AI Overviews, Google AI Mode, Gemini, Naver AI Briefing, ERNIE (Baidu) and Bing AI Mode; one more of ChatGPT, AI Mode, AI Overviews, Bing AI Mode, Perplexity or Gemini is an add-on at $30, $70 or $140 a month by plan. Eighteen API models, among them Claude Sonnet, Haiku, Opus and Fable, OpenAI Luna, Astra, Sol and Terra, Gemini Search, Perplexity, Qwen, DeepSeek, Grok, Mistral, Muse Spark, Meta Wonder and Exa, are Enterprise, up to 26 models in all ([pricing](https://peec.ai/pricing), [Enterprise](https://peec.ai/for-enterprise)). Microsoft Copilot left the list in November 2026; Peec AI's [AI instructions](https://peec.ai/ai-instructions) page still includes it in every plan and prices the add-on at $35, $85 or $165 |
+| **Engines** | Claude and OpenAI models, through their APIs or the Claude Code and Codex CLIs | Pick 3 of ChatGPT, Qwen, Perplexity, Google AI Overviews, Google AI Mode, Gemini, Naver AI Briefing, ERNIE (Baidu), Bing AI Mode and Meta AI; one more of ChatGPT, AI Mode, AI Overviews, Bing AI Mode, Perplexity or Gemini is an add-on at $35, $85 or $165 a month by plan ($30, $70 or $140 on annual billing). Seventeen API models, among them Claude Sonnet, Haiku, Opus and Fable, OpenAI Luna, Astra, Sol and Terra, Gemini Search, Perplexity, DeepSeek, Grok, Mistral Small and Medium, Muse Spark, Meta Wonder and Exa, are Enterprise, "up to 26 LLM models" on its pages, though the table lists 27 ([pricing](https://peec.ai/pricing), [Enterprise](https://peec.ai/for-enterprise), [AI instructions](https://peec.ai/ai-instructions)). Microsoft Copilot left the list in November 2026; Qwen moved from the Enterprise API list to the monthly plans in December |
 | **How it asks** | Direct model APIs or CLIs | Logged-out web-interface automation ([intro](https://docs.peec.ai/intro-to-peec-ai)); see the collection paths above |
 | **Markets** | No country or language setting | A country per prompt: 1 per project on Starter, 3 on Pro and Advanced, unlimited on Enterprise ([pricing](https://peec.ai/pricing)) |
 | **Your prompts** | TOML in your own git repo, changed by pull request | Tracked prompts in topics and tags, by hand or CSV, each labelled branded or not and by intent automatically ([organizing](https://docs.peec.ai/organizing-your-setup)); monthly answers are "tracked prompts by active models and tracking frequency" ([pricing](https://peec.ai/pricing)) |
@@ -25,7 +25,7 @@ As of November 2026, from Cheap Seats' docs and Peec AI's own pricing, docs and 
 | **What to fix** | Ranked fix briefs; before/after attempt checks ([from fix to pull request](/docs/fix-to-pull-request/)) | Actions: site fixes, your own pages (with a brief or suggested rewrites), mentions elsewhere and wrong claims, rated on a five-level relative impact; a chart marks when each was done ([actions](https://docs.peec.ai/actions)); no test against noise stated |
 | **Agencies and teams** | One brand per instance; no seats, no agency tier | Unlimited users; agency plans ([agencies](https://peec.ai/for-agencies)); SAML SSO on Enterprise ([SSO](https://docs.peec.ai/sso)) |
 | **API / MCP** | Web UI, CLI, JSON API and MCP server | Customer API on Pro, Advanced, Enterprise and agency plans, not Starter ([API](https://docs.peec.ai/api/introduction)); MCP server on every paid plan, with OAuth, read and write tools ([MCP](https://docs.peec.ai/mcp/introduction)) |
-| **Data** | Your SQLite file; calls go to configured providers | Hosted by Peec AI on Google Cloud; CSV, Data Studio and API ([privacy](https://peec.ai/legal/privacy-policy)) |
+| **Data** | Your SQLite file; calls go to configured providers | Hosted by Peec AI on Google Cloud in the EU ([privacy annex](https://peec.ai/legal/privacy-policy-annex/v2026-11-19)); CSV exports on every plan, the API from Pro, the Data Studio connector from Advanced ([pricing](https://peec.ai/pricing)) |
 
 ## What's the same
 
@@ -46,7 +46,7 @@ You want strict recommendation grades on Claude and OpenAI models and can run th
 
 ## When to move to Peec AI
 
-- **You need consumer-app answers across engines and countries.** Check the table's engine choice, add-on and country limits for your plan; Bing AI Mode and Baidu's ERNIE joined the monthly plans in November 2026.
+- **You need consumer-app answers across engines and countries.** Check the table's engine choice, add-on and country limits for your plan; Bing AI Mode and Baidu's ERNIE joined the monthly plans in November 2026, and Meta AI and Qwen in December. Peec AI's own [comparison](https://peec.ai/blog/bing-ai-mode-copilot) of 100+ projects found Bing AI Mode's top brands and sources differed from Copilot's no more than Copilot's week-to-week change, so it treats the one as a proxy for the other.
 - **You're an agency.** Peec AI has agency plans on credits, pitch workspaces and client reports through Looker Studio ([agencies](https://peec.ai/for-agencies)). Cheap Seats measures one brand per instance and has no agency tier.
 - **You want earned-media opportunities as a workflow.** Peec AI's actions rank listings, editorial and reviews, and its agent can research who is behind a source and draft the outreach ([Actions](https://peec.ai/blog/turn-opportunities-into-impact-with-peec-agent-and-actions)). Cheap Seats scores the same owned and earned split, and with Exa lists prospect pages like the ones cited ([Opportunities](/docs/metrics/#opportunities)); but its fixes are still single pages to create or change, and the outreach is yours to do.
 - **You sell products through ChatGPT.** Peec AI's Shopping matches a catalog you upload to the product shortlists in your tracked ChatGPT chats, on every plan ([Shopping](https://docs.peec.ai/overview)). Cheap Seats grades brands, not products.
