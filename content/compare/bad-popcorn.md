@@ -9,7 +9,7 @@ Choose [Cheap Seats](/compare/) for self-hosted benchmarks and fixes reviewed in
 
 ## Side by side
 
-As of December 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https://badpopcorn.ai/), [methodology](https://badpopcorn.ai/methodology), [product](https://badpopcorn.ai/product) and [API docs](https://badpopcorn.ai/api-docs) pages:
+As of December 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https://badpopcorn.ai/), [methodology](https://badpopcorn.ai/methodology), [product](https://badpopcorn.ai/product), [API docs](https://badpopcorn.ai/api-docs) and [developers](https://badpopcorn.ai/developers) pages:
 
 | | Cheap Seats | Bad Popcorn |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ As of December 2026, from Cheap Seats' docs and Bad Popcorn's own [home](https:/
 | **History** | A run's grades are fixed when it's graded; a change of grading method is marked on the trend, and you can re-grade stored answers to carry it on | Not stated |
 | **What to fix** | Ranked fix briefs; before/after attempt checks ([from fix to pull request](/docs/fix-to-pull-request/)) | Competitor citation gaps; Growth drafts FAQs, collection copy, product facts and schema for approval, then re-asks the same questions |
 | **Shop and crawler data** | No product feeds; AI crawler visits and AI referrals counted from your own access logs, free | AI-referred visits from Google Analytics 4; shopping and ChatGPT product feeds, and AI crawler visits from Cloudflare logs, on Enterprise |
-| **API / MCP** | Web UI, CLI, JSON API and MCP server | API access from Growth; reports and fix lists export to CSV |
+| **API / MCP** | Web UI, CLI, JSON API and MCP server | The home and product pages put API access on Growth; its developers page says "MCP and API keys require the Enterprise plan" and describes a local MCP server of 25+ tools over the same REST API, for Cursor, Claude Code and other stdio clients. Reports and fix lists export to CSV |
 | **Data** | Your SQLite file; calls go to configured providers | Hosted by Bad Popcorn, under Dutch law |
 
 ## What's the same

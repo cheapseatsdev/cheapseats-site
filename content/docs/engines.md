@@ -55,9 +55,9 @@ The [site audit](../site-audit/) checks crawler access. [AI crawler counts](../s
 
 ## How other tools reach them
 
-As of November 2026:
+As of December 2026:
 
-- **Elmo** (MIT) supports six scraping services for ChatGPT, Google's AI surfaces, Gemini and Bing AI Mode, plus direct APIs for Claude, OpenAI, Mistral and OpenRouter models, Perplexity's Sonar among them; since 0.7.9 it no longer scrapes Perplexity or the Copilot app, which require a sign-in ([providers](https://www.elmohq.com/docs/user-guide/providers)).
+- **Elmo** (MIT) supports six scraping services for ChatGPT, Google's AI surfaces, Gemini, Bing AI Mode and, since 0.7.13, Meta AI, plus direct APIs for Claude, OpenAI, Mistral, Gemini, Z.ai and OpenRouter models, Perplexity's Sonar among them; since 0.7.9 it no longer scrapes Perplexity or the Copilot app, which require a sign-in, and since 0.8.0 each prompt is asked from a chosen country ([providers](https://www.elmohq.com/docs/user-guide/providers)).
 - **Limelit Open** (Apache-2.0) uses APIs for ChatGPT, Claude, Perplexity and Gemini, and scrapers for Google AI Overviews, AI Mode and Bing Copilot ([README](https://github.com/limelit-co/open/blob/f2eebc925f11fbfabe4123f6052cb58b823ce155/README.md#engines-and-providers)).
 - **Hosted tools** offer broader surface coverage on some or all plans. [Compare](/compare/) lists the engines each names.
 
