@@ -34,7 +34,7 @@ cheapseats audit -pages 20 -info # more sitemap pages; list info findings too
 cheapseats audit -json           # the findings as JSON
 ```
 
-Also **Site audit** in the web UI (`/audit`, "Audit now"), `POST /api/audit` to run one and `GET /api/audit` for the latest, and the MCP tool `audit_sites`.
+Also **Site audit** in the web UI (`/audit`, "Audit now"), `POST /api/audit` to run one and `GET /api/audit` for the latest, and the MCP tool `audit_sites`. Those three audit your own sites only; a site that isn't yours is for the CLI.
 
 The audit fetches robots.txt, the home page, `/llms.txt`, the sitemap and up to 10 sampled sitemap pages. It reads raw HTML without JavaScript, with 4 concurrent requests, a 15-second timeout and a 2 MB page limit. Its user agent is `Mozilla/5.0 (compatible; CheapSeats-Audit/<version>; +https://cheapseats.dev)`.
 
@@ -99,10 +99,10 @@ A site listed in a form Cheap Seats can't read gets `site.invalid` (error): list
 
 ```bash
 cheapseats check-citations <run-id>         # the 25 most-cited third-party pages
-cheapseats check-citations -n 50 <run-id>
+cheapseats check-citations -n 50 <run-id>   # at most 100
 ```
 
-Also on the **Site audit** page ("Check citations", for any finished run), `POST /api/runs/{id}/citation-check` (`?n=`, default 25) to run one and `GET` for the run's latest, and the MCP tool `check_citations`.
+Also on the **Site audit** page ("Check citations", for any finished run), `POST /api/runs/{id}/citation-check` (`?n=`, default 25, at most 100) to run one and `GET` for the run's latest, and the MCP tool `check_citations`.
 
 It takes the run's third-party pages, most cited first, then most surfaced in searches, and fetches each one as Cheap Seats, where its robots.txt allows `CheapSeats-Audit`. Each page is fetched at most once a day and kept for a month. It reads the page's visible text and says whether it names your brand or an alias, and which of the set's competitors.
 
