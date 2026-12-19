@@ -10,7 +10,7 @@ Use Google Search Console and Bing Webmaster Tools for your own site's exposure 
 
 Compare clicks and impressions in [Search Console's Performance report](https://support.google.com/webmasters/answer/7576553) with its [generative AI report](https://support.google.com/webmasters/answer/16984139) over the same dates. Google says the AI data is also included in the overall report. Bing's [AI Performance report](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c) supplies citation data for Microsoft's AI experiences.
 
-Neither report identifies whether an individual lost click went to an AI answer. Cheap Seats doesn't measure traffic; it shows whether sampled answers cite your pages or other sites.
+Neither report identifies whether an individual lost click went to an AI answer.
 
 ## Do Google AI Overviews and AI Mode mention our brand?
 
