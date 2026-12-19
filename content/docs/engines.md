@@ -24,7 +24,7 @@ Claude is required; OpenAI adds an optional second assistant. CLIs run where ins
 
 Cheap Seats reports the two tracks separately, unlike a consumer app that chooses when to browse. Both can vary between answers. [How grading works](../how-grading-works/#two-tracks) explains the tracks and samples.
 
-An API call with no tools answers from what the model already knows. Cheap Seats reports that as recall rather than mixing it into search. A search-track answer that records no searches is asked again, insisting on a search; if it still records none, it fails and stays out of the rates. Search-track rates therefore come only from answers that searched. They still aren't the apps' answers: see [What that misses](#what-that-misses).
+A search-track answer that records no searches is asked again, insisting on a search; if it still records none, it fails and stays out of the rates. Search-track rates therefore come only from answers that searched. They still aren't the apps' answers: see [What that misses](#what-that-misses).
 
 To read the numbers with that in mind:
 

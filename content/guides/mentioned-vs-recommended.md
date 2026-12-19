@@ -17,7 +17,7 @@ Cheap Seats has a second model grade each answer:
 
 {{< figure name="grade-examples" >}}
 
-An answer's single top pick is always recommended. Informational prompts use different rate denominators, as explained below.
+An answer's single top pick is always recommended.
 
 Each grade also records your **position** in the order products first appear, the answer's **top pick**, every product **named**, **why not #1**, **objections**, **tone** and **praise**. Position is empty when you're absent; top pick is empty when the answer doesn't choose one.
 

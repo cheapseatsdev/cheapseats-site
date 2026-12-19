@@ -47,7 +47,7 @@ A change whose 95% interval includes zero is **within noise**. For our *head to 
 
 These readings don't establish an improvement. Under the assumptions in [Noise and confidence](/docs/noise-and-confidence/), a 17-prompt set with two answers per prompt has a worst-case single-reading margin near ±17 points; the margin for a change between two such runs is about ±24. Keep those two margins distinct.
 
-Chart markers connect proposed and accepted fixes to their PRs. They help investigate timing; they don't establish causation. The API and MCP expose the same series; see [the reference](/docs/reference/).
+Chart markers connect proposed and accepted fixes to their PRs, so you can check timing against the trend. The API and MCP expose the same series; see [the reference](/docs/reference/).
 
 ## Tie each fix to the prompts it should flip
 
