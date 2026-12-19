@@ -11,7 +11,7 @@ group: Acting on it
 
 - The headline rates (named, recommended, top pick) with their 95% intervals, without the prompts that name the brand, and with them when any do.
 - Share of voice: the top 10 products and the brand.
-- The two **strongest** prompts (highest recommended rate over at least two answers) and the two **weakest** (a competitor was the top pick and the brand was left out of some answers, lowest named rate first; at most one where the brand was never named). Info and branded prompts are left out.
+- The two **strongest** prompts (highest recommended rate over at least two answers, with at least one recommendation) and the two **weakest** (a competitor was the top pick and the brand was left out of some answers, lowest named rate first; at most one where the brand was never named). Info and branded prompts are left out.
 - The run's top themes, without their quotes.
 - The top five fixes, by title and target only.
 

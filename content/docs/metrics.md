@@ -74,7 +74,7 @@ For each product on the board, against your brand, over every graded answer (`he
 
 ### Objections
 
-The concerns raised in answers that name your brand (`objections`), folded for counting: lowercase, every run of punctuation and spaces one space, so "Pricing unclear." and "pricing, unclear" count once. Each objection counts once per answer, with the first prompt it came up on as an example. With `[typesafe]` and `cluster_phrases` on, wordings Jev judged to say the same thing count as one row, named by the wording seen first, with `wordings` listing the rest; the same applies to praise. Each objection and praise row also carries `sources`, up to three pages cited by the answers raising it (host, page type, owned or earned, answers), and `recall_answers`, how many raised it with no tools: leads to inspect, not proof a page caused the claim.
+The concerns raised in answers that name your brand (`objections`), folded for counting: lowercase, every run of punctuation and spaces one space, so "Pricing unclear." and "pricing, unclear" count once. Each objection counts once per answer, with the first prompt it came up on as an example. With `[typesafe]` and `cluster_phrases` on, wordings Jev judged to say the same thing count as one row, named by the wording seen first, with `wordings` counting how many it covers; the same applies to praise. Each objection and praise row also carries `sources`, up to three pages cited by the answers raising it (host, page type, owned or earned, answers), and `recall_answers`, how many raised it with no tools: leads to inspect, not proof a page caused the claim.
 
 ## Sentiment and themes
 

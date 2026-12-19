@@ -91,7 +91,7 @@ The plain app image works too, with the config mounted at `/config` by `extraVol
 
 ## Backups
 
-`cheapseats backup <file>` takes a consistent copy of the live database (SQLite's `VACUUM INTO`). Copying `cheapseats.db` while Cheap Seats runs can miss recent writes still in its write-ahead log.
+`cheapseats backup <file>` takes a consistent copy of the live database (SQLite's `VACUUM INTO`); it refuses to overwrite an existing file, so a scheduled backup needs a fresh name each time. Copying `cheapseats.db` while Cheap Seats runs can miss recent writes still in its write-ahead log.
 
 - Docker: `docker exec cheapseats /app/cheapseats backup /data/backup.db`, then `docker cp cheapseats:/data/backup.db .`
 - Kubernetes: `kubectl exec deploy/cheapseats -- /app/cheapseats backup /data/backup.db`. The image has no shell or `tar`, so copy it off the volume with a pod that mounts the claim.
@@ -125,7 +125,7 @@ An [exe.dev](https://exe.dev) VM runs Cheap Seats as a systemd service behind ex
 
    To keep an Anthropic API key off the VM, add it as an exe.dev integration instead, and set `CHEAPSEATS_ANTHROPIC_BASE_URL=https://anthropic.int.exe.xyz` instead of `ANTHROPIC_API_KEY`. Cheap Seats' own API calls (grading, the fix list, `anthropic` answerers) then go through that proxy, which adds the key. The `claude` CLI doesn't read this variable, so `claude-code` answerers stay on your subscription.
 
-3. Deploy (below), with `SEED_DB=path/to/cheapseats.db` the first time to start from an existing database. The deploy also makes a `cheapseats-cli` user for the `claude` and `codex` CLIs to run as: each is an agent with tools the model drives, and this keeps the VM's env file, database and logins out of a prompt-injected answer's reach whatever a CLI update adds (see [CLI answerers](../reference/#cli-answerers)).
+3. Deploy (below), with `SEED_DB=path/to/cheapseats.db` the first time to start from an existing database. The deploy also makes a `cheapseats-cli` user for the `claude` and `codex` CLIs to run as: each is an agent with tools the model drives, and this keeps the VM's env file, database and logins out of a prompt-injected answer's reach whatever a CLI update adds (see [CLI answerers](../reference/#cli-answerers)). To enforce that, the deploy installs `nftables` if the VM lacks it and a `cheapseats-cli-firewall` systemd unit, which `cheapseats.service` requires, that keeps the `cheapseats-cli` user off Cheap Seats' port. The deploy also refuses a config repo with committed symlinks; commit the files instead.
 
 4. Log the CLIs in as that user, if your answerers use them. The subscription is whoever logs in. (Logins made before the CLI user existed move over on the first deploy.)
 
@@ -170,7 +170,7 @@ deploy/exe-dev.sh <vm> ../your-config
 
 It builds a Linux binary, ships the config as committed (recording its commit on every run), runs `cheapseats check` on the VM, swaps both in, restarts, and rolls back to the previous binary and config if Cheap Seats doesn't come up healthy. Runs in progress resume after the restart.
 
-Two exceptions, from 0.7.0. If the failed build had already migrated the database, the script leaves Cheap Seats stopped and disabled instead of starting the old build on a database it can't open, and prints how to restore `cheapseats.db.bak-v<N>`. And `LIVE_CHECK=1 deploy/exe-dev.sh …` also runs `cheapseats check -live` on the VM before the swap, sending each structured-output schema to the Anthropic API once (a few cents, capped by `LIVE_BUDGET`, default $0.25) and stopping the deploy if the API refuses one; use it when the grader or analyst uses the API.
+Two exceptions, from 0.7.0. If the failed build had already migrated the database, or there is no previous build to go back to (a first deploy), the script leaves Cheap Seats stopped and disabled instead of starting a build it can't trust, and prints how to restore `cheapseats.db.bak-v<N>`. And `LIVE_CHECK=1 deploy/exe-dev.sh …` also runs `cheapseats check -live` on the VM before the swap, sending each structured-output schema to the Anthropic API once (a few cents, capped by `LIVE_BUDGET`, default $0.25) and stopping the deploy if the API refuses one; use it when the grader or analyst uses the API.
 
 **Running it:**
 

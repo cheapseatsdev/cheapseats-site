@@ -41,7 +41,7 @@ cheapseats audit [-pages 10] [-info] [-json] [site...]   what AI crawlers can re
 cheapseats check-citations [-n 25] [-json] <run-id>      which cited pages name the brand and competitors (optional Exa reads are billed)
 cheapseats crawl import [-host example.com] <logfile>... AI crawler fetches and AI referrals from access logs; - reads stdin, .gz is read as gzip
 cheapseats crawl report [-days 30] [-json]               those counts per page, beside how the latest runs cite it
-cheapseats backup <file>                  a consistent copy of the database, safe while serve runs
+cheapseats backup <file>                  a consistent copy of the database, safe while serve runs; refuses an existing file
 cheapseats check [-no-jev] [-live [-live-budget 0.25]]
                                           validate the config and every prompt set; -live also sends each
                                           structured-output schema to the Anthropic API once (a few cents)
@@ -105,7 +105,7 @@ Discovery fetches the home page, `/llms.txt` and `/sitemap.xml`, following sitem
 - **Sites:** marketing host; linked docs/blog/community hosts and paths; brand-named Read the Docs or GitBook sites; up to three matching GitHub repositories or owners.
 - **Category:** a product noun phrase from the description, or a TODO with “tool” as the stand-in.
 
-The output contains `cheapseats.toml` plus discovery, use-cases, alternatives, pricing and head-to-head prompt sets. Only head-to-heads names the brand. The grader, analyst and Claude answerer use `claude-code`; Codex is commented out and scheduling is off.
+The output contains `cheapseats.toml`, a `.gitignore` that keeps `.env` files out of the repo, plus discovery, use-cases, alternatives, pricing and head-to-head prompt sets. Only head-to-heads names the brand. The grader, analyst and Claude answerer use `claude-code`; Codex is commented out and scheduling is off.
 
 Generated files are validated before writing. Existing target files abort the write. Review all TODOs, especially guessed brand details, `audience`, `facts` and buyer questions, then follow [Getting started](../getting-started/#point-cheap-seats-at-it).
 
@@ -178,7 +178,7 @@ The server also offers three **prompts**, each telling the model which tools to 
 | `DELETE /api/shares/{id}`            | revokes a share link                                                  |
 | `GET /api/next-steps`               | verified actions, investigations and market findings; takes `set`, `kind`, `status`, `priority`, `limit`, `brief=true` and `omitted=true`, as MCP `get_next_steps` does, plus `gap` and `site` for the actions |
 | `GET /api/quick-wins`                | verified actions only across sets; takes `gap`, `set`, `site` (a url, a kind like `docs`, or `elsewhere`), `status` (`open`, `proposed`, `accepted`, `dismissed`; dismissed fixes only when asked for) and `priority` |
-| `POST /api/runs/{id}/fixes/{rank}/attempts` | records work submitted for a fix: `{"url", "state"?, "note"?}`, state `proposed` (default) or `accepted`; or `{"state": "dismissed", "note": "<reason>"}`, with no `url` |
+| `POST /api/runs/{id}/fixes/{rank}/attempts` | records work submitted for a fix: `{"url", "state"?, "note"?}`, state `proposed` (default) or `accepted`; or `{"state": "dismissed", "note": "<reason>"}`, with no `url`. A `url` over 2,048 bytes or a `note` over 4,096 is refused |
 | `POST /api/runs/{id}/investigations/{n}/attempts`, `/findings/{n}/attempts` | the same body, for investigation or market finding `n` (its `number`) |
 | `POST /api/attempts/{id}`            | moves an attempt on: `{"state": "accepted"}` or `"withdrawn"`; withdrawing a dismissal undoes it |
 | `GET /api/attempts`                  | the work submitted for fixes, newest first, with outcomes; takes `set` |
@@ -222,7 +222,7 @@ Prompts and answers are sent to the model providers on every run; `brand.about` 
 Passes store decisions and reuse unchanged inputs. Re-running a pass can still make calls for missing or changed inputs, or after a web-content cache expires.
 
 - **Name folding:** one decision per new name against plausible known products, with a “different product” option; configured aliases and competitor names remain authoritative. From 0.7.1, decisions are read back the same way on every read: the most confident decision per name, chains followed to their end, and decisions that point round in a circle (a → b → a) treated as one product, folded onto one row under the circle's most confident decision's display (ties go to the display that sorts first byte by byte). `cheapseats fold` shows where each name lands, or why a decision isn't read.
-- **Phrase clustering:** new objection and praise wordings are compared with established clusters. JSON exposes each cluster's `wordings`.
+- **Phrase clustering:** new objection and praise wordings are compared with established clusters. JSON gives each cluster's `wordings` count.
 - **Second opinions:** stored opinions are compared with the answer's current grade when read: agrees, disagrees or unsure below `min_confidence`.
 - **Classification:** Jev handles pages the rules call `other` and third-party hosts they call `editorial`. `[sources]` wins over Jev, which wins over the built-in default.
 - **Fix matching:** pairs from different sets are considered when they share a type and site. Matched cards retain each fix as a valid `mark_fix` target.

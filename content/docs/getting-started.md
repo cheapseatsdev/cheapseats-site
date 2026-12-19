@@ -88,7 +88,7 @@ What Cheap Seats asks, and about whom, lives in a config repo of your own, which
 go run ./cmd/cheapseats init https://yoursite.com ../your-config
 ```
 
-This reads your home page, `/llms.txt` and `/sitemap.xml` and writes `../your-config`: `cheapseats.toml` and five starter prompt sets. It calls no model unless you add `-suggest`, uses only public addresses, and refuses to overwrite existing files.
+This reads your home page, `/llms.txt` and `/sitemap.xml` and writes `../your-config`: `cheapseats.toml`, a `.gitignore` for `.env` files and five starter prompt sets. It calls no model unless you add `-suggest`, uses only public addresses, and refuses to overwrite existing files.
 
 Review every TODO (`grep -rn TODO` in the new directory). Fill in `audience` and `facts`, and check the guessed name, `about`, category, sites and questions. Settle `about` and `audience` before the first run: changing either starts a new trend. Commit the directory as its own git repo.
 
