@@ -146,7 +146,7 @@ It's a count from logs, not analytics: no sessions, unique visitors, time on pag
 
 **Unverified: user agent only.** Anyone can send a crawler's or a browser's user agent, and nothing here checks the request's IP against the operator's published ranges. Read the counts as what the logs claim.
 
-Cheap Seats keeps only daily counts per host, page, class and bot, not log lines, plus a hash of each counted request, so importing the same log twice, or one that overlaps it, counts nothing twice.
+Cheap Seats keeps only daily counts per host, page, class and bot, not log lines, plus a hash of each counted request, so importing the same log twice, or one that overlaps it, counts nothing twice. An import counts lines from the last 120 days, keeps daily counts for 400, skips a line over 1 MiB, and stops after 1,000,000 new requests; import the same log again for the rest.
 
 ### On a schedule
 
